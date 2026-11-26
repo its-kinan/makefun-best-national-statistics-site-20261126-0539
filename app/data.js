@@ -1,0 +1,358 @@
+// NusaStat data: headline figures for Indonesia, each with source + year.
+// Rule: only figures stated with confidence from BPS, the World Bank, the IMF,
+// Bank Indonesia, the Ministry of Finance, the Ministry of Health or UNDP.
+// Rounded sensibly; where a figure is uncertain it is omitted, not estimated.
+// Series are [year, value] pairs, latest published year last.
+
+export const THEMES = [
+  'Population',
+  'Economy',
+  'Labour',
+  'Prices',
+  'Trade',
+  'Health',
+  'Education',
+  'Poverty & inequality',
+];
+
+export const INDICATORS = [
+  {
+    slug: 'population', name: 'Total population', theme: 'Population',
+    value: 281.6, format: 'millions', unit: 'people',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'The mid-year estimate of all people usually resident in Indonesia, based on the 2020 Population Census.',
+    method: 'BPS mid-year population projection, census-based. Rounded to the nearest 100,000.',
+    series: [[2019, 268.1], [2020, 270.2], [2021, 272.7], [2022, 275.8], [2023, 278.7], [2024, 281.6]],
+  },
+  {
+    slug: 'population-density', name: 'Population density', theme: 'Population',
+    value: 148, format: 'people-per-km2', unit: 'people per km²',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'Average number of people per square kilometre of land area.',
+    method: 'Mid-year population divided by land area (about 1.9 million km²). Rounded to a whole number.',
+    series: null,
+  },
+  {
+    slug: 'median-age', name: 'Median age', theme: 'Population',
+    value: 31.0, format: 'years', unit: 'years',
+    year: 2024, source: 'United Nations, World Population Prospects',
+    definition: 'The age that divides the population in half: half the population is younger, half older.',
+    method: 'UN World Population Prospects 2024 medium estimate. Rounded to a whole year.',
+    series: null,
+  },
+  {
+    slug: 'life-expectancy', name: 'Life expectancy at birth', theme: 'Population',
+    value: 73.9, format: 'years', unit: 'years',
+    year: 2023, source: 'BPS (Statistics Indonesia)',
+    definition: 'The average number of years a newborn would live if current mortality rates stayed the same.',
+    method: 'BPS life table estimate. Rounded to one decimal place.',
+    series: null,
+  },
+  {
+    slug: 'urban-share', name: 'Urban population share', theme: 'Population',
+    value: 58.6, format: 'percent', unit: '% of population',
+    year: 2024, source: 'World Bank, World Development Indicators',
+    definition: 'Share of the population living in areas classified as urban.',
+    method: 'World Bank WDI, based on national definitions of urban areas.',
+    series: null,
+  },
+  {
+    slug: 'gdp', name: 'Gross domestic product (GDP)', theme: 'Economy',
+    value: 1396, format: 'billions-usd', unit: 'US$ billion',
+    year: 2024, source: 'World Bank, World Development Indicators',
+    definition: 'The total value of all goods and services produced in Indonesia in a year, in current US dollars.',
+    method: 'World Bank WDI, current US$. Rounded to the nearest billion.',
+    series: [[2019, 1119], [2020, 1059], [2021, 1186], [2022, 1319], [2023, 1371], [2024, 1396]],
+  },
+  {
+    slug: 'gdp-growth', name: 'GDP growth', theme: 'Economy',
+    value: 5.0, format: 'percent', unit: '% per year',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'Annual change in real GDP, the volume of goods and services produced, after removing price changes.',
+    method: 'BPS national accounts, constant 2010 prices. Rounded to one decimal place.',
+    series: [[2019, 5.0], [2020, -2.1], [2021, 3.7], [2022, 5.3], [2023, 5.1], [2024, 5.0]],
+  },
+  {
+    slug: 'gdp-per-capita', name: 'GDP per capita', theme: 'Economy',
+    value: 4925, format: 'usd', unit: 'US$',
+    year: 2024, source: 'World Bank, World Development Indicators',
+    definition: 'GDP divided by the mid-year population: the average economic output per person, in current US dollars.',
+    method: 'World Bank WDI. Rounded to the nearest dollar.',
+    series: [[2019, 4136], [2020, 3870], [2021, 4349], [2022, 4784], [2023, 4878], [2024, 4925]],
+  },
+  {
+    slug: 'government-debt', name: 'Government debt', theme: 'Economy',
+    value: 39.0, format: 'percent', unit: '% of GDP',
+    year: 2024, source: 'Ministry of Finance',
+    definition: 'Central government debt as a share of GDP at the end of the year.',
+    method: 'Ministry of Finance debt statistics, end-2024 position.',
+    series: null,
+  },
+  {
+    slug: 'unemployment', name: 'Unemployment rate', theme: 'Labour',
+    value: 4.9, format: 'percent', unit: '% of labour force',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'Share of the labour force without work, available for work and actively looking for it.',
+    method: 'BPS National Labour Force Survey (Sakernas), August round. Rounded to one decimal place.',
+    series: [[2019, 5.3], [2020, 7.1], [2021, 6.5], [2022, 5.9], [2023, 5.3], [2024, 4.9]],
+  },
+  {
+    slug: 'labour-participation', name: 'Labour force participation', theme: 'Labour',
+    value: 70.6, format: 'percent', unit: '% of working-age population',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'Share of the working-age population (15+) that is working or looking for work.',
+    method: 'BPS National Labour Force Survey (Sakernas), August round.',
+    series: null,
+  },
+  {
+    slug: 'informal-employment', name: 'Informal employment share', theme: 'Labour',
+    value: 59.2, format: 'percent', unit: '% of workers',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'Share of workers in informal jobs: own-account workers, casual workers and unpaid family workers.',
+    method: 'BPS National Labour Force Survey (Sakernas), August round.',
+    series: null,
+  },
+  {
+    slug: 'inflation', name: 'Consumer price inflation', theme: 'Prices',
+    value: 1.6, format: 'percent', unit: '% per year',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'Annual change in the consumer price index: the average price of a basket of household goods and services.',
+    method: 'BPS CPI, annual average. Rounded to one decimal place.',
+    series: [[2019, 2.7], [2020, 1.7], [2021, 1.9], [2022, 5.5], [2023, 2.6], [2024, 1.6]],
+  },
+  {
+    slug: 'core-inflation', name: 'Core inflation', theme: 'Prices',
+    value: 2.4, format: 'percent', unit: '% per year',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'Annual change in the CPI excluding volatile food and administered prices, such as fuel.',
+    method: 'BPS CPI core component, annual average.',
+    series: null,
+  },
+  {
+    slug: 'rupiah-usd', name: 'Rupiah per US dollar', theme: 'Prices',
+    value: 15847, format: 'idr-per-usd', unit: 'rupiah per US$',
+    year: 2024, source: 'Bank Indonesia',
+    definition: 'Average rupiah exchange rate against the US dollar over the year.',
+    method: 'Bank Indonesia middle rate, annual average. Rounded to the nearest rupiah.',
+    series: null,
+  },
+  {
+    slug: 'exports', name: 'Exports of goods', theme: 'Trade',
+    value: 264.7, format: 'billions-usd', unit: 'US$ billion',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'Total value of goods exported in the year, free on board.',
+    method: 'BPS foreign trade statistics, customs data.',
+    series: [[2019, 167.7], [2020, 163.2], [2021, 231.6], [2022, 291.9], [2023, 258.8], [2024, 264.7]],
+  },
+  {
+    slug: 'imports', name: 'Imports of goods', theme: 'Trade',
+    value: 233.7, format: 'billions-usd', unit: 'US$ billion',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'Total value of goods imported in the year, including cost, insurance and freight.',
+    method: 'BPS foreign trade statistics, customs data.',
+    series: [[2019, 170.7], [2020, 141.6], [2021, 196.2], [2022, 237.4], [2023, 221.9], [2024, 233.7]],
+  },
+  {
+    slug: 'trade-balance', name: 'Trade balance', theme: 'Trade',
+    value: 31.0, format: 'billions-usd', unit: 'US$ billion surplus',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'Exports minus imports of goods. A positive figure is a surplus.',
+    method: 'Exports less imports, BPS foreign trade statistics.',
+    series: null,
+  },
+  {
+    slug: 'current-account', name: 'Current account balance', theme: 'Trade',
+    value: -0.6, format: 'percent', unit: '% of GDP',
+    year: 2024, source: 'Bank Indonesia',
+    definition: 'The balance of trade in goods and services, income and transfers with the rest of the world.',
+    method: 'Bank Indonesia balance of payments statistics.',
+    series: null,
+  },
+  {
+    slug: 'infant-mortality', name: 'Infant mortality rate', theme: 'Health',
+    value: 16, format: 'per-1000', unit: 'deaths per 1,000 live births',
+    year: 2023, source: 'World Bank, World Development Indicators',
+    definition: 'Deaths of infants under one year old per 1,000 live births.',
+    method: 'World Bank WDI modelled estimate, rounded to a whole number.',
+    series: null,
+  },
+  {
+    slug: 'stunting', name: 'Child stunting', theme: 'Health',
+    value: 21.5, format: 'percent', unit: '% of children under 5',
+    year: 2023, source: 'Ministry of Health (SSGI)',
+    definition: 'Share of children under five whose height is far below the standard for their age.',
+    method: 'Indonesian Nutrition Status Survey (SSGI), Ministry of Health.',
+    series: null,
+  },
+  {
+    slug: 'health-spending', name: 'Health expenditure', theme: 'Health',
+    value: 3.7, format: 'percent', unit: '% of GDP',
+    year: 2022, source: 'World Bank, World Development Indicators',
+    definition: 'Total spending on health care, public and private, as a share of GDP.',
+    method: 'World Bank WDI, latest published year for this series.',
+    series: null,
+  },
+  {
+    slug: 'literacy', name: 'Adult literacy rate', theme: 'Education',
+    value: 98.0, format: 'percent', unit: '% of people aged 15+',
+    year: 2023, source: 'BPS (Statistics Indonesia)',
+    definition: 'Share of people aged 15 and over who can read and write.',
+    method: 'BPS National Socioeconomic Survey (Susenas).',
+    series: null,
+  },
+  {
+    slug: 'mean-schooling', name: 'Mean years of schooling', theme: 'Education',
+    value: 9.1, format: 'years', unit: 'years',
+    year: 2023, source: 'BPS (Statistics Indonesia)',
+    definition: 'Average years of formal schooling completed by people aged 25 and over.',
+    method: 'BPS, from Susenas. Rounded to one decimal place.',
+    series: null,
+  },
+  {
+    slug: 'expected-schooling', name: 'Expected years of schooling', theme: 'Education',
+    value: 13.4, format: 'years', unit: 'years',
+    year: 2023, source: 'UNDP, Human Development Report',
+    definition: 'Years of schooling a child of school-entry age can expect to receive.',
+    method: 'UNDP Human Development Report 2023/24.',
+    series: null,
+  },
+  {
+    slug: 'poverty', name: 'Poverty rate', theme: 'Poverty & inequality',
+    value: 9.0, format: 'percent', unit: '% of population',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'Share of the population living below the national poverty line: the cost of a minimum basket of food and non-food needs.',
+    method: 'BPS National Socioeconomic Survey (Susenas), March round.',
+    series: [[2019, 9.4], [2020, 9.8], [2021, 10.1], [2022, 9.6], [2023, 9.4], [2024, 9.0]],
+  },
+  {
+    slug: 'gini', name: 'Gini coefficient', theme: 'Poverty & inequality',
+    value: 0.379, format: 'gini', unit: '0 = perfect equality, 1 = total inequality',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'A measure of income inequality across households, from 0 (everyone equal) to 1 (one person has everything).',
+    method: 'BPS, from Susenas, March round.',
+    series: null,
+  },
+  {
+    slug: 'extreme-poverty', name: 'Extreme poverty rate', theme: 'Poverty & inequality',
+    value: 0.8, format: 'percent', unit: '% of population',
+    year: 2024, source: 'BPS (Statistics Indonesia)',
+    definition: 'Share of the population living below the extreme poverty line, set below the national poverty line.',
+    method: 'BPS, from Susenas, March round. Rounded to one decimal place.',
+    series: null,
+  },
+  {
+    slug: 'hdi', name: 'Human Development Index', theme: 'Poverty & inequality',
+    value: 0.728, format: 'index', unit: '0 to 1 scale',
+    year: 2023, source: 'UNDP, Human Development Report',
+    definition: 'A composite of life expectancy, education and income per person, from 0 (lowest) to 1 (highest).',
+    method: 'UNDP Human Development Report 2023/24.',
+    series: null,
+  },
+];
+
+// KPI cards on the overview: the six headline numbers, in display order.
+export const KPI_SLUGS = ['population', 'gdp', 'gdp-per-capita', 'inflation', 'unemployment', 'poverty'];
+
+export const KPI_CHANGE = {
+  'population': { text: '+0.7% on 2023', kind: 'up' },
+  'gdp': { text: '+1.8% on 2023', kind: 'up' },
+  'gdp-per-capita': { text: '+1.0% on 2023', kind: 'up' },
+  'inflation': { text: 'down from 2.6% in 2023', kind: 'down' },
+  'unemployment': { text: 'down from 5.3% in 2023', kind: 'down' },
+  'poverty': { text: 'down from 9.4% in 2023', kind: 'down' },
+};
+
+// All 38 provinces: mid-year population estimate 2024 (millions, BPS) and
+// poverty rate March 2024 (%, BPS). A null poverty rate means BPS had not
+// published a separate March 2024 rate for that province in the series used.
+export const PROVINCES = [
+  { name: 'Aceh', pop: 5.5, poverty: 14.5 },
+  { name: 'North Sumatra', pop: 15.6, poverty: 8.2 },
+  { name: 'West Sumatra', pop: 6.0, poverty: 5.6 },
+  { name: 'Riau', pop: 6.9, poverty: 6.2 },
+  { name: 'Jambi', pop: 3.7, poverty: 7.6 },
+  { name: 'South Sumatra', pop: 9.0, poverty: 11.3 },
+  { name: 'Bengkulu', pop: 2.1, poverty: 11.4 },
+  { name: 'Lampung', pop: 9.4, poverty: 10.7 },
+  { name: 'Bangka Belitung', pop: 1.5, poverty: 4.2 },
+  { name: 'Riau Islands', pop: 2.2, poverty: 5.3 },
+  { name: 'Jakarta', pop: 10.6, poverty: 4.4 },
+  { name: 'West Java', pop: 50.3, poverty: 7.5 },
+  { name: 'Central Java', pop: 37.9, poverty: 10.5 },
+  { name: 'Yogyakarta', pop: 3.8, poverty: 11.1 },
+  { name: 'East Java', pop: 41.8, poverty: 10.2 },
+  { name: 'Banten', pop: 12.4, poverty: 5.9 },
+  { name: 'Bali', pop: 4.4, poverty: 4.0 },
+  { name: 'West Nusa Tenggara', pop: 5.6, poverty: 12.7 },
+  { name: 'East Nusa Tenggara', pop: 5.7, poverty: 19.0 },
+  { name: 'West Kalimantan', pop: 6.0, poverty: 9.8 },
+  { name: 'Central Kalimantan', pop: 2.8, poverty: 5.1 },
+  { name: 'South Kalimantan', pop: 4.3, poverty: 4.1 },
+  { name: 'East Kalimantan', pop: 4.0, poverty: 6.3 },
+  { name: 'North Kalimantan', pop: 0.7, poverty: 6.5 },
+  { name: 'North Sulawesi', pop: 2.7, poverty: 7.1 },
+  { name: 'Central Sulawesi', pop: 3.1, poverty: 11.7 },
+  { name: 'South Sulawesi', pop: 9.5, poverty: 8.5 },
+  { name: 'Southeast Sulawesi', pop: 2.8, poverty: 10.8 },
+  { name: 'Gorontalo', pop: 1.3, poverty: 14.6 },
+  { name: 'West Sulawesi', pop: 1.6, poverty: 11.6 },
+  { name: 'Maluku', pop: 2.0, poverty: 15.0 },
+  { name: 'North Maluku', pop: 1.4, poverty: 6.4 },
+  { name: 'West Papua', pop: 0.6, poverty: 20.0 },
+  { name: 'Southwest Papua', pop: 0.6, poverty: null },
+  { name: 'Papua', pop: 1.1, poverty: 21.9 },
+  { name: 'Central Papua', pop: 1.4, poverty: null },
+  { name: 'Highland Papua', pop: 1.5, poverty: null },
+  { name: 'South Papua', pop: 0.6, poverty: null },
+];
+
+export const SOURCES = [
+  {
+    name: 'BPS — Statistics Indonesia',
+    role: 'National statistics office: population, prices, labour, poverty, trade, education.',
+    note: 'Most figures on this site come from BPS releases: the 2020 Population Census and mid-year projections, the CPI, Sakernas labour survey, Susenas socioeconomic survey, and foreign trade statistics.',
+  },
+  {
+    name: 'World Bank — World Development Indicators',
+    role: 'GDP, GDP per capita, urban share, infant mortality, health spending.',
+    note: 'Cross-country series used where a single comparable figure is needed, latest published year 2022–2024 depending on the series.',
+  },
+  {
+    name: 'Bank Indonesia',
+    role: 'Exchange rate and balance of payments.',
+    note: 'Annual average middle exchange rate and the current account balance as a share of GDP, 2024.',
+  },
+  {
+    name: 'Ministry of Finance',
+    role: 'Government debt.',
+    note: 'Central government debt as a share of GDP, end-2024 position.',
+  },
+  {
+    name: 'Ministry of Health — SSGI',
+    role: 'Child stunting.',
+    note: 'Indonesian Nutrition Status Survey (SSGI), 2023.',
+  },
+  {
+    name: 'UNDP — Human Development Report',
+    role: 'Human Development Index and expected years of schooling.',
+    note: 'Human Development Report 2023/24.',
+  },
+  {
+    name: 'United Nations — World Population Prospects',
+    role: 'Median age.',
+    note: '2024 revision, medium estimate.',
+  },
+  {
+    name: 'IMF — World Economic Outlook',
+    role: 'Cross-check on growth and debt figures.',
+    note: 'Used only to cross-check headline figures; no figure on this site is sourced to the IMF alone.',
+  },
+];
+
+export function findIndicator(slug) {
+  return INDICATORS.find((i) => i.slug === slug) || null;
+}
+
+export function indicatorsByTheme(theme) {
+  return INDICATORS.filter((i) => i.theme === theme);
+}
